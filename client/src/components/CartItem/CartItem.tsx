@@ -7,7 +7,7 @@ interface CartItemProps {
   onRemove: (id: string) => void;
 }
 
-const CartItem: React.FC<CartItemProps> = ({ item, onQuantityChange, onRemove }) => {
+let CartItem: React.FC<CartItemProps> = ({ item, onQuantityChange, onRemove }) => {
   return (
     <div className="cart-item">
       <div style={{ flex: 1, paddingRight: '20px' }}>

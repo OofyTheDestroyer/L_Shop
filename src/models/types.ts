@@ -5,7 +5,7 @@ export interface User {
     password: string;
     email?: string;
     phone?: string;
-    // cart убрана — теперь корзина хранится отдельно в Basket
+   
 }
 
 export interface Address {
@@ -32,8 +32,6 @@ export interface Product {
     discount?: number;
 }
 
-// ─── Корзина (из second-backend) ────────────────────────────
-
 export interface BasketProduct {
     count: number;
     product: Product;
@@ -44,8 +42,6 @@ export interface Basket {
     userId: string;
     basket: BasketProduct[];
 }
-
-// ─── Доставка (из second-backend) ───────────────────────────
 
 export interface Delivery {
     id: string;

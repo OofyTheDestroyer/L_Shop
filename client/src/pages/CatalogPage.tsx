@@ -8,21 +8,21 @@ interface CatalogPageProps {
   onAddToCart: (product: IProduct) => void;
 }
 
-const CatalogPage: React.FC<CatalogPageProps> = ({ onAddToCart }) => {
-  const [products, setProducts] = useState<IProduct[]>([]);
-  const [search, setSearch] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const location = useLocation();
-  const navigate = useNavigate();
+let CatalogPage: React.FC<CatalogPageProps> = ({ onAddToCart }) => {
+  let [products, setProducts] = useState<IProduct[]>([]);
+  let [search, setSearch] = useState('');
+  let [loading, setLoading] = useState(false);
+  let [error, setError] = useState<string | null>(null);
+  let location = useLocation();
+  let navigate = useNavigate();
 
   useEffect(() => {
-    const q = new URLSearchParams(location.search).get('search') ?? '';
+    let q = new URLSearchParams(location.search).get('search') ?? '';
     setSearch(q);
     load(q);
   }, [location.search]);
 
-  const load = async (q?: string) => {
+  let load = async (q?: string) => {
     setLoading(true);
     setError(null);
     try {
@@ -34,7 +34,7 @@ const CatalogPage: React.FC<CatalogPageProps> = ({ onAddToCart }) => {
     }
   };
 
-  const handleSearch = () => {
+  let handleSearch = () => {
     navigate(search ? `/?search=${encodeURIComponent(search)}` : '/');
   };
 

@@ -11,14 +11,14 @@ import CheckoutPage from './pages/CheckoutPage/CheckoutPage';
 import { logoutUser } from './api/auth';
 import { type ICartItem, type IProduct } from './types';
 
-const App: React.FC = () => {
-  const [cartItems, setCartItems] = useState<ICartItem[]>([]);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+let App: React.FC = () => {
+  let [cartItems, setCartItems] = useState<ICartItem[]>([]);
+  let [isModalOpen, setIsModalOpen] = useState(false);
+  let [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  const handleAddToCart = (product: IProduct) => {
+  let handleAddToCart = (product: IProduct) => {
     setCartItems(prev => {
-      const existing = prev.find(i => i.product.id === product.id);
+      let existing = prev.find(i => i.product.id === product.id);
       if (existing) {
         return prev.map(i =>
           i.product.id === product.id ? { ...i, quantity: i.quantity + 1 } : i
@@ -28,12 +28,12 @@ const App: React.FC = () => {
     });
   };
 
-  const handleLogout = async () => {
+  let handleLogout = async () => {
     await logoutUser();
     setIsLoggedIn(false);
   };
 
-  const totalItems = cartItems.reduce((sum, i) => sum + i.quantity, 0);
+  let totalItems = cartItems.reduce((sum, i) => sum + i.quantity, 0);
 
   return (
     <BrowserRouter>

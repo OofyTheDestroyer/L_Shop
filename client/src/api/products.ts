@@ -1,6 +1,5 @@
 import type { IProduct } from '../types';
 
-// Тип как данные приходят с сервера
 interface BackendProduct {
   id: string;
   title: string;
@@ -14,8 +13,7 @@ interface BackendProduct {
   spicinessLevel?: number;
 }
 
-// Адаптер: серверный формат → формат фронтенда
-const toIProduct = (p: BackendProduct): IProduct => ({
+let toIProduct = (p: BackendProduct): IProduct => ({
   id: p.id,
   title: p.title,
   description: p.description,
@@ -30,14 +28,14 @@ const toIProduct = (p: BackendProduct): IProduct => ({
   spicinessLevel: p.spicinessLevel ?? 0,
 });
 
-export const fetchProducts = async (search?: string, category?: string): Promise<IProduct[]> => {
-  const params = new URLSearchParams();
+export let fetchProducts = async (search?: string, category?: string): Promise<IProduct[]> => {
+  let params = new URLSearchParams();
   if (search) params.set('search', search);
   if (category) params.set('category', category);
 
-  const url = `/api/products${params.toString() ? '?' + params : ''}`;
-  const res = await fetch(url);
+  let url = `/api/products${params.toString() ? '?' + params : ''}`;
+  let res = await fetch(url);
   if (!res.ok) throw new Error('Ошибка загрузки товаров');
-  const data: BackendProduct[] = await res.json();
+  let data: BackendProduct[] = await res.json();
   return data.map(toIProduct);
 };

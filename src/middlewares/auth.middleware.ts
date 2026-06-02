@@ -1,7 +1,7 @@
 import {type Request, type Response, type NextFunction } from 'express';
 
-export const requireAuth = (req: Request, res: Response, next: NextFunction) => {
-    const sessionCookie = req.cookies.sessionId;
+export let requireAuth = (req: Request, res: Response, next: NextFunction) => {
+    let sessionCookie = req.cookies.sessionId;
 
     if (!sessionCookie) {
 

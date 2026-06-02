@@ -2,9 +2,9 @@ import { type Request, type Response } from 'express';
 import {  readDB,  writeDB } from '../utils/fileDB';
 import { type User } from '../models/types';
 
-export const register = async (req: Request, res: Response) => {
-    const { login, name, password, email, phone } = req.body;
-    const users = await readDB<User>('users.json');
+export let register = async (req: Request, res: Response) => {
+    let { login, name, password, email, phone } = req.body;
+    let users = await readDB<User>('users.json');
 
     if (users.find(u => u.login === login)) {
         res.status(400).json({ message: "Пользователь с таким логином уже существует" });
@@ -27,11 +27,11 @@ export const register = async (req: Request, res: Response) => {
     res.status(201).json({ message: "Успешная регистрация", user: { id: newUser.id, login: newUser.login } });
 };
 
-export const login = async (req: Request, res: Response) => {
-    const { login, password } = req.body;
-    const users = await readDB<User>('users.json');
+export let login = async (req: Request, res: Response) => {
+    let { login, password } = req.body;
+    let users = await readDB<User>('users.json');
 
-    const user = users.find(u => u.login === login && u.password === password);
+    let user = users.find(u => u.login === login && u.password === password);
 
     if (!user) {
         res.status(401).json({ message: "Неверный логин или пароль" });

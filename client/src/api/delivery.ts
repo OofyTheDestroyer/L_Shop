@@ -1,7 +1,7 @@
 import type { IDeliveryState } from '../types';
 
-export const createDelivery = async (form: IDeliveryState): Promise<void> => {
-  const res = await fetch('/api/delivery', {
+export let createDelivery = async (form: IDeliveryState): Promise<void> => {
+  let res = await fetch('/api/delivery', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     credentials: 'include',
@@ -11,6 +11,6 @@ export const createDelivery = async (form: IDeliveryState): Promise<void> => {
       email: form.email
     })
   });
-  const body = await res.json();
+  let body = await res.json();
   if (!res.ok) throw new Error(body.message ?? 'Ошибка оформления заказа');
 };

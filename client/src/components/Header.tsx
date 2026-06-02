@@ -8,7 +8,7 @@ interface HeaderProps {
   onLogout: () => void;
 }
 
-const Header: React.FC<HeaderProps> = ({ cartItemsCount, isLoggedIn, onOpenRegister, onLogout }) => {
+let Header: React.FC<HeaderProps> = ({ cartItemsCount, isLoggedIn, onOpenRegister, onLogout }) => {
   return (
     <header className="header">
       <div className="container header__container">

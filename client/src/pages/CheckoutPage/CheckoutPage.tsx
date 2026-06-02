@@ -6,22 +6,22 @@ interface CheckoutPageProps {
   isLoggedIn: boolean;
 }
 
-const CheckoutPage: React.FC<CheckoutPageProps> = ({ isLoggedIn }) => {
-  const [form, setForm] = useState<IDeliveryState>({
+let CheckoutPage: React.FC<CheckoutPageProps> = ({ isLoggedIn }) => {
+  let [form, setForm] = useState<IDeliveryState>({
     address: '', phone: '', email: '', comment: '', paymentMethod: 'card'
   });
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  let [loading, setLoading] = useState(false);
+  let [success, setSuccess] = useState(false);
+  let [error, setError] = useState<string | null>(null);
 
-  const handleChange = (
+  let handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     setForm({ ...form, [e.target.name]: e.target.value });
     setError(null);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  let handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!isLoggedIn) {
       setError('Для оформления заказа нужно войти в аккаунт.');

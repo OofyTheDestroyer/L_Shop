@@ -5,7 +5,7 @@ import { register, loginUser } from '../api/auth';
 interface RegistrationModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSuccess: () => void;  // вызывается после успешного входа/регистрации
+  onSuccess: () => void;  
 }
 
 const RegistrationModal: React.FC<RegistrationModalProps> = ({ isOpen, onClose, onSuccess }) => {
@@ -62,7 +62,7 @@ const RegistrationModal: React.FC<RegistrationModalProps> = ({ isOpen, onClose, 
       <div className="modal-content" onClick={e => e.stopPropagation()}>
         <button className="modal-close" onClick={onClose}>×</button>
 
-        {/* Вкладки */}
+        
         <div style={{ display: 'flex', gap: '10px', marginBottom: '20px' }}>
           <button
             className={`btn ${tab === 'register' ? 'btn--primary' : 'btn--secondary'}`}

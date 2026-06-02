@@ -2,7 +2,7 @@ import { readDB, writeDB } from '../utils/fileDB';
 import { type Delivery } from '../models/types';
 import { BasketService } from './basket.service';
 
-const DELIVERY_FILE = 'delivery.json';
+let DELIVERY_FILE = 'delivery.json';
 
 export class DeliveryService {
     public static async createDelivery(
@@ -11,9 +11,9 @@ export class DeliveryService {
         phone: string,
         email: string
     ): Promise<Delivery> {
-        const deliveries = await readDB<Delivery>(DELIVERY_FILE);
+        let deliveries = await readDB<Delivery>(DELIVERY_FILE);
 
-        const newDelivery: Delivery = {
+        let newDelivery: Delivery = {
             id: Date.now().toString(),
             userId,
             address,

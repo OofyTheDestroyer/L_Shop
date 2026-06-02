@@ -2,8 +2,8 @@ import { Router } from 'express';
 import { BasketController } from '../controllers/basket.controller';
 import { requireAuth } from '../middlewares/auth.middleware';
 
-const router = Router();
-router.use(requireAuth); // все роуты корзины требуют авторизации
+let router = Router();
+router.use(requireAuth); 
 
 router.get('/', BasketController.getBasket);
 router.post('/change', BasketController.changeCount);

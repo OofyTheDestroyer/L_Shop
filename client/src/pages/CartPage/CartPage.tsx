@@ -8,10 +8,10 @@ interface CartPageProps {
   setItems: React.Dispatch<React.SetStateAction<ICartItem[]>>;
 }
 
-const CartPage: React.FC<CartPageProps> = ({ items, setItems }) => {
-  const navigate = useNavigate();
+let CartPage: React.FC<CartPageProps> = ({ items, setItems }) => {
+  let navigate = useNavigate();
 
-  const handleQuantityChange = (id: string, delta: number) => {
+  let handleQuantityChange = (id: string, delta: number) => {
     setItems(prev => prev.map(item =>
       item.product.id === id
         ? { ...item, quantity: Math.max(1, item.quantity + delta) }
@@ -19,11 +19,11 @@ const CartPage: React.FC<CartPageProps> = ({ items, setItems }) => {
     ));
   };
 
-  const handleRemove = (id: string) => {
+  let handleRemove = (id: string) => {
     setItems(prev => prev.filter(item => item.product.id !== id));
   };
 
-  const totalPrice = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+  let totalPrice = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
 
   return (
     <div className="cart-page">

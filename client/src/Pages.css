@@ -1,7 +1,4 @@
-/* Pages.css (Стили для конкретных страниц и компонентов) */
-/* Источники: [47, 48, 49, 77, 78, 79, 80] */
 
-/* --- Каталог (CatalogPage) --- */
 .catalog-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -9,7 +6,6 @@
   padding-bottom: 2rem;
 }
 
-/* --- Карточка товара (ProductCard Feature) --- */
 .product-card {
   background-color: var(--color-bg-white);
   border-radius: 8px;
@@ -18,10 +14,9 @@
   display: flex;
   flex-direction: column;
   transition: transform var(--transition-duration) var(--transition-timing),
-              box-shadow var(--transition-duration) var(--transition-timing); /* [77] */
+              box-shadow var(--transition-duration) var(--transition-timing); 
 }
 
-/* Эффект приподнимания [77, 78] */
 .product-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 10px 20px rgba(0,0,0,0.1);
@@ -44,14 +39,14 @@
 }
 
 .product-card__title {
-  /* [47] */
+
   font-size: 1.1rem;
   font-weight: 600;
   margin-bottom: 10px;
-  height: 2.64rem; /* Ограничение высоты (примерно 2 строки) [47] */
+  height: 2.64rem; 
   overflow: hidden;
   display: -webkit-box;
-  -webkit-line-clamp: 2; /* line-clamp [47] */
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   color: var(--color-text-main);
 }
@@ -67,15 +62,15 @@
 .product-card__spiciness {
   font-weight: 600;
 }
-.spiciness--1 { color: #FFC107; } /* Желтый */
-.spiciness--2 { color: #FF9800; } /* Оранжевый */
-.spiciness--3 { color: #E53935; } /* Красный (var(--color-danger)) */
+.spiciness--1 { color: #FFC107; } 
+.spiciness--2 { color: #FF9800; } 
+.spiciness--3 { color: #E53935; } 
 
 .product-card__price-row {
   display: flex;
   align-items: flex-end;
   gap: 10px;
-  margin-top: auto; /* Прижимает к низу */
+  margin-top: auto;
   margin-bottom: 15px;
 }
 
@@ -87,12 +82,12 @@
 }
 
 .product-card__price--discount {
-  /* Акционная цена [49] */
+ 
   color: var(--color-danger);
 }
 
 .product-card__old-price {
-  /* Старая цена [49] */
+ 
   font-size: 1rem;
   color: var(--color-text-secondary);
   text-decoration: line-through;
@@ -102,8 +97,6 @@
   width: 100%;
 }
 
-/* --- Модальное окно (RegistrationModal) --- */
-/* [79, 80] */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -115,7 +108,7 @@
   justify-content: center;
   align-items: center;
   z-index: 1000;
-  /* Анимация появления (fade-in) [79] */
+
   animation: fadeIn 0.3s ease-out;
 }
 
@@ -127,7 +120,7 @@
   max-width: 450px;
   position: relative;
   box-shadow: 0 15px 30px rgba(0,0,0,0.2);
-  /* Анимация появления (slide-in) [79] */
+
   animation: slideIn 0.3s ease-out;
 }
 
@@ -159,7 +152,6 @@
   color: var(--color-text-secondary);
 }
 
-/* Keyframes для анимаций [72] */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -170,7 +162,6 @@
   to { transform: translateY(0); opacity: 1; }
 }
 
-/* ─── Кнопка "Удалить" (из second-front) ─── */
 .btn--danger {
   background-color: #ffffff;
   color: var(--color-danger);
@@ -182,7 +173,6 @@
   color: #ffffff;
 }
 
-/* ─── Контролы товара в корзине ─── */
 .cart-item__controls {
   display: flex;
   align-items: center;
@@ -191,7 +181,6 @@
   margin-top: 10px;
 }
 
-/* ─── Карточка формы оформления заказа (из second-front) ─── */
 .checkout-card {
   background: var(--color-bg-white);
   padding: 32px;

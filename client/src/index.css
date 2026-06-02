@@ -1,24 +1,20 @@
-/* index.css (Глобальные стили и дизайн-токены) */
-/* Источники: [33, 35, 36, 38, 39, 43, 44, 45, 53, 72, 75, 81] */
 
 :root {
-  /* Цветовая архитектура oz.by [38] */
-  --color-primary: #FF6900; /* Теплый оранжевый - Акцент [38] */
-  --color-primary-dark: #D73F09; /* Для hover-эффектов [74] */
-  --color-secondary: #337AB7; /* Приглушенный синий - Дополнительный [38] */
-  --color-success: #00B862; /* Зеленый - Семантический [38] */
-  --color-danger: #E53935; /* Ярко-красный - Ошибка/Скидка [38] */
-  
-  --color-text-main: #333333; /* Темно-серый - Текст [38] */
-  --color-text-secondary: #888888; /* Серый - Второстепенный текст/старая цена [49] */
-  --color-bg-base: #F5F7FA; /* Светло-серый - Фон приложения [38] */
-  --color-bg-white: #ffffff; /* Белый - Фон карточек/форм */
-  --color-border: #dadada; /* Светлая граница */
 
-  /* Типографика [43, 44] */
+  --color-primary: #FF6900; 
+  --color-primary-dark: #D73F09;
+  --color-secondary: #337AB7; 
+  --color-success: #00B862;
+  --color-danger: #E53935;
+  
+  --color-text-main: #333333; 
+  --color-text-secondary: #888888; 
+  --color-bg-base: #F5F7FA; 
+  --color-bg-white: #ffffff; 
+  --color-border: #dadada; 
+
   --font-family-base: 'Inter', 'Roboto', 'Open Sans', sans-serif;
   
-  /* Хелперы для анимаций [81] */
   --transition-duration: 0.3s;
   --transition-timing: ease;
 }
@@ -42,24 +38,21 @@ body {
   padding: 0 15px;
 }
 
-/* --- Типографика --- */
 h1 {
-  /* [45, 46] */
+
   font-size: 2rem;
   font-weight: 700;
   color: var(--color-text-main);
   margin-bottom: 1.5rem;
 }
 
-/* --- Кнопки (UI Components) --- */
-/* [51, 52, 53] */
 .btn {
   display: inline-block;
-  padding: 12px 24px; /* [55] */
-  border-radius: 4px; /* [56] */
-  font-weight: 600; /* [57] */
+  padding: 12px 24px;
+  border-radius: 4px;
+  font-weight: 600; 
   text-align: center;
-  white-space: nowrap; /* [57] */
+  white-space: nowrap; 
   cursor: pointer;
   border: 1px solid transparent;
   transition: background-color var(--transition-duration) var(--transition-timing),
@@ -68,14 +61,13 @@ h1 {
   text-decoration: none;
 }
 
-/* Микро-взаимодействия при наведении [74, 76] */
 .btn:hover {
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
 .btn--primary {
-  /* [60-63] */
+
   background-color: var(--color-primary);
   color: #ffffff;
   border-color: var(--color-primary);
@@ -87,17 +79,16 @@ h1 {
 }
 
 .btn--secondary {
-  /* [65-68] */
+
   background-color: transparent;
   color: var(--color-primary);
   border-color: var(--color-primary);
 }
 
 .btn--secondary:hover {
-  background-color: rgba(255, 105, 0, 0.05); /* Легкий оранжевый фон */
+  background-color: rgba(255, 105, 0, 0.05); 
 }
 
-/* --- Поля ввода (Inputs) --- */
 .input-group {
   margin-bottom: 1rem;
 }
@@ -125,7 +116,6 @@ h1 {
   border-color: var(--color-secondary);
 }
 
-/* Семантические цвета для валидации [40] */
 .input--error {
   border-color: var(--color-danger);
 }
@@ -136,9 +126,8 @@ h1 {
   margin-top: 0.25rem;
 }
 
-/* --- Хедер (Layout) --- */
 .header {
-  /* [88, 89] */
+
   position: sticky;
   top: 0;
   background-color: var(--color-bg-white);
@@ -183,7 +172,7 @@ h1 {
   position: relative;
   display: flex;
   align-items: center;
-  color: var(--color-primary); /* [38] */
+  color: var(--color-primary); 
 }
 
 .cart-count {
