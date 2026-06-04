@@ -5,6 +5,15 @@ let BASKET_FILE = 'basket.json';
 let PRODUCTS_FILE = 'products.json';
 
 export class BasketService {
+    /**
+     * Статический метод для получения корзины пользователя по его ID.
+     * Если корзина отсутствует в БД, автоматически инициализирует и сохраняет новую пустую корзину.
+     * * @async
+     * @method getBasketByUserId
+     * @memberof BasketService
+     * @param {string} userId - Идентификатор пользователя.
+     * @returns {Promise<Basket>} Объект корзины пользователя.
+     */
     public static async getBasketByUserId(userId: string): Promise<Basket> {
         let baskets = await readDB<Basket>(BASKET_FILE);
         let userBasket = baskets.find(b => b.userId === userId);
@@ -16,7 +25,19 @@ export class BasketService {
         await writeDB(BASKET_FILE, baskets);
         return newBasket;
     }
-
+/**
+     * Статический метод для изменения количества товара в корзине на заданную величину (delta).
+     * Если итоговое количество товара становится меньше или равно 0, товар удаляется из корзины.
+     * Если товара не было в корзине и delta > 0, данные о товаре запрашиваются из каталога продуктов.
+     * * @async
+     * @method modifyProductCount
+     * @memberof BasketService
+     * @param {string} userId - Идентификатор пользователя.
+     * @param {string} productId - Идентификатор изменяемого продукта.
+     * @param {number} delta - Изменение количества (может быть положительным или отрицательным).
+     * @throws {Error} Бросает ошибку 'BasketNotFound', если корзина для пользователя не была предварительно создана.
+     * @returns {Promise<Basket>} Обновленный объект корзины.
+     */
     public static async modifyProductCount(userId: string, productId: string, delta: number): Promise<Basket> {
         let baskets = await readDB<Basket>(BASKET_FILE);
         let basketIndex = baskets.findIndex(b => b.userId === userId);
@@ -41,7 +62,16 @@ export class BasketService {
         await writeDB(BASKET_FILE, baskets);
         return userBasket;
     }
-
+/**
+     * Статический метод для полного удаления товара из корзины по его идентификатору.
+     * * @async
+     * @method removeProduct
+     * @memberof BasketService
+     * @param {string} userId - Идентификатор пользователя.
+     * @param {string} productId - Идентификатор удаляемого продукта.
+     * @throws {Error} Бросает ошибку 'BasketNotFound', если корзина не найдена.
+     * @returns {Promise<Basket>} Обновленный объект корзины.
+     */
     public static async removeProduct(userId: string, productId: string): Promise<Basket> {
         let baskets = await readDB<Basket>(BASKET_FILE);
         let basketIndex = baskets.findIndex(b => b.userId === userId);
@@ -54,7 +84,14 @@ export class BasketService {
         await writeDB(BASKET_FILE, baskets);
         return baskets[basketIndex];
     }
-
+/**
+     * Статический метод для полной очистки содержимого корзины (например, после успешного оформления заказа).
+     * * @async
+     * @method clearBasket
+     * @memberof BasketService
+     * @param {string} userId - Идентификатор пользователя.
+     * @returns {Promise<void>}
+     */
     public static async clearBasket(userId: string): Promise<void> {
         let baskets = await readDB<Basket>(BASKET_FILE);
         let basketIndex = baskets.findIndex(b => b.userId === userId);

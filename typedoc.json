@@ -1,0 +1,20 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": [
+    "./src",
+    "./client/src"
+  ],
+  "entryPointStrategy": "expand",
+  "tsconfig": "./tsconfig.doc.json",
+  "out": "docs",
+  "name": "Документация проекта: Магазин азиатских снеков",
+  "includeVersion": true,
+  "theme": "default",
+  "cleanOutputDir": true, 
+  "exclude": [
+    "**/node_modules/**",
+    "**/*.test.ts",
+    "**/*.spec.ts",
+    "**/vite-env.d.ts"
+  ]
+}
