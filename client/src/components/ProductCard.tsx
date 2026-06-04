@@ -8,7 +8,13 @@ interface ProductCardProps {
 }
 
 let ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart }) => {
-  
+  /**
+   * Локальная утилитарная функция (хелпер) для визуализации уровня остроты блюда.
+   * Повторяет эмодзи перца '🌶️' n-ое количество раз в соответствии с переданным уровнем.
+   * * @function renderSpiciness
+   * @param {number} level - Числовой уровень остроты (0 — не острое).
+   * @returns {React.ReactElement|null} Спан со стилизованными эмодзи перцев или null, если уровень равен 0.
+   */
   let renderSpiciness = (level: number) => {
     if (level === 0) return null;
     return (

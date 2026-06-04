@@ -12,7 +12,14 @@ interface BackendProduct {
   weight?: number;
   spicinessLevel?: number;
 }
-
+/**
+ * Внутренняя утилитарная функция (маппер) для преобразования объекта продукта 
+ * из формата бэкенда в формат, используемый на фронтенде.
+ * Вычисляет цену с учетом скидки и округляет её до двух знаков после запятой.
+ * * @function toIProduct
+ * @param {BackendProduct} p - Исходный объект продукта, полученный от API.
+ * @returns {IProduct} Преобразованный объект продукта, адаптированный под интерфейс фронтенда.
+ */
 let toIProduct = (p: BackendProduct): IProduct => ({
   id: p.id,
   title: p.title,
@@ -27,7 +34,16 @@ let toIProduct = (p: BackendProduct): IProduct => ({
   weight: p.weight ?? 0,
   spicinessLevel: p.spicinessLevel ?? 0,
 });
-
+/**
+ * Асинхронно загружает список товаров с сервера с возможностью фильтрации.
+ * Автоматически трансформирует элементы полученного массива в формат фронтенда.
+ * * @async
+ * @function fetchProducts
+ * @param {string} [search] - Опциональная поисковая строка для фильтрации товаров по названию/описанию.
+ * @param {string} [category] - Опциональный идентификатор категории для фильтрации.
+ * @returns {Promise<IProduct[]>} Промис, разрешающийся массивом адаптированных продуктов для фронтенда.
+ * @throws {Error} Выбрасывает ошибку, если сервер вернул некорректный статус ответа.
+ */
 export let fetchProducts = async (search?: string, category?: string): Promise<IProduct[]> => {
   let params = new URLSearchParams();
   if (search) params.set('search', search);

@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "main": "src/app.ts",
   "scripts": {
-    "dev": "ts-node-dev --respawn --transpile-only src/app.ts"
+    "dev": "ts-node-dev --respawn --transpile-only src/app.ts",
+    "build:docs": "typedoc"
   },
   "dependencies": {
     "cookie-parser": "^1.4.6",
@@ -20,3 +21,4 @@
     "typescript": "^5.0.0"
   }
 }
+
